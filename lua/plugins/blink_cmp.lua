@@ -3,7 +3,7 @@ return {
     event = { "InsertEnter", "CmdlineEnter" },
     -- optional: provides snippets for the snippet source
     dependencies = {
-        "giuxtaposition/blink-cmp-copilot",
+        -- "giuxtaposition/blink-cmp-copilot",
         {
             -- `lazydev` configures Lua LSP for your Neovim config, runtime and plugins
             -- used for completion, annotations and signatures of Neovim apis
@@ -104,7 +104,8 @@ return {
         -- Default list of enabled providers defined so that you can extend it
         -- elsewhere in your config, without redefining it, due to `opts_extend`
         sources = {
-            default = { "lsp", "lazydev", "path", "snippets", "buffer", "copilot" },
+            -- default = { "lsp", "lazydev", "path", "snippets", "buffer", "copilot" },
+            default = { "lsp", "lazydev", "path", "snippets", "buffer" },
             per_filetype = { sql = { "dadbod" } },
             providers = {
                 dadbod = { module = "vim_dadbod_completion.blink" },

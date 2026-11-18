@@ -1,5 +1,5 @@
 local my_projects = {
-    "/mnt/c/Users/nicol/OneDrive/Documentos/Notes/",
+    "/mnt/c/Users/nicol/Documentos/Notes/",
     "~/Workspace",
     "~/.local/share/com.nesbox.tic/TIC-80",
     "~/.config/nvim",
