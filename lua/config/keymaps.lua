@@ -39,8 +39,8 @@ end
 map("v", "J", ":m '>+1<CR>gv=gv", opts)
 map("v", "K", ":m '<-2<CR>gv=gv", opts)
 
-map("n", "<leader>cx", ":Copilot disable<CR>", opts)
-map("n", "<leader>cz", ":Copilot enable<CR>", opts)
+-- map("n", "<leader>cx", ":Copilot disable<CR>", opts)
+-- map("n", "<leader>cz", ":Copilot enable<CR>", opts)
 map("n", "<leader>tt", function()
     require("nvchad.themes").open()
 end, { desc = "NvChad Themes" })

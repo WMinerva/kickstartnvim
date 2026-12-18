@@ -18,7 +18,7 @@ return {
     -- "nvzone/minty",
     -- cmd = { "Shades", "Huefy" },
     -- dependencies = { "nvzone/volt", lazy = true },
-    { "nvzone/volt", lazy = true },
+    -- { "nvzone/volt", lazy = true },
 
     {
         "nvim-tree/nvim-web-devicons",
@@ -55,11 +55,11 @@ return {
             -- },
         },
     },
-    {
-        "mg979/vim-visual-multi",
-        lazy = true,
-        opt = {},
-    },
+    -- {
+    --     "mg979/vim-visual-multi",
+    --     lazy = true,
+    --     opt = {},
+    -- },
     -- Then, because we use the `config` key, the configuration only runs
     -- after the plugin has been loaded:
     --  config = function() ... end

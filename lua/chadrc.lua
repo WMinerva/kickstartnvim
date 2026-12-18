@@ -1,8 +1,8 @@
 local M = {}
 
 M.base46 = {
-    theme = "gruvbox",
-    theme_toggle = { "gruvbox", "gruvbox_light" },
+    theme = "everforest",
+    theme_toggle = { "everforest", "gruvbox_light" },
     -- transparency = true,
     hl_override = {
         Comment = { italic = true },
@@ -20,19 +20,19 @@ M.base46 = {
         BlinkCmpMenu = { bg = "black2" },
         BlinkCmpDoc = { bg = "darker_black" },
         --Snacks Picker
-        SnacksPickerTitle = { bg = "red", fg = "black" },
+        -- SnacksPickerTitle = { bg = "red", fg = "black" },
         -- SnacksPickerDesc = { bg = "green", fg = "black" },
         -- SnacksPickerFile = { bg = "darker_black", fg = "white" },
-        SnacksPickerBorder = { bg = "darker_black", fg = "darker_black" }, --bordes
+        -- SnacksPickerBorder = { bg = "darker_black", fg = "darker_black" }, --bordes
         -- SnacksPickerBoxBorder = { bg = "black", fg = "black" },
-        SnacksPickerInput = { bg = "darker_black" },
+        -- SnacksPickerInput = { bg = "darker_black" },
         -- SnacksPickerInputTitle = { bg = "black", fg = "black" },
         -- SnacksPickerBoxTitle = { bg = "yellow", fg = "yellow" },
         -- SnacksPickerPrompt = { fg = "red", bg = "yellow" },
         -- SnacksPickerInputSearch = { bg = "red", fg = "red" },
-        SnacksPickerPreview = { bg = "darker_black" },
-        SnacksPickerListCursorLine = { bg = "black2" },
-        SnacksPickerList = { bg = "darker_black" },
+        -- SnacksPickerPreview = { bg = "darker_black" },
+        -- SnacksPickerListCursorLine = { bg = "black2" },
+        -- SnacksPickerList = { bg = "darker_black" },
         --WhichKey
         WhichKeyTitle = { bg = "baby_pink", fg = "black" },
         -- WhichKeyBorder = { bg = "darker_black", fg = "darker_black" },
@@ -53,9 +53,9 @@ M.base46 = {
     },
     integrations = {
         "navic",
-        -- "Snacks",
+        "snacks",
     },
-    -- lsp_semantic_tokens = false,
+    -- lsp_semantic_tokens = true,
 }
 M.lsp = {
     signature = true,
