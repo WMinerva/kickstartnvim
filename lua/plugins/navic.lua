@@ -1,5 +1,10 @@
 return {
     {
+        "stevearc/aerial.nvim",
+        event = "BufAdd",
+        opts = {},
+    },
+    {
         "SmiteshP/nvim-navic",
         event = "BufAdd",
         -- lazy = true,

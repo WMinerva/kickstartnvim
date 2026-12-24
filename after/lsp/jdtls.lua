@@ -1,6 +1,16 @@
+-- return {
+--     --     on_attach = function(client, bufnr)
+--     --         client.server_capabilities.semanticTokensProvider = nil
+--     --     end,
+-- }
 return {
-    -- on_attach = function(client, bufnr)
-    --     -- Your custom on_attach function for jdtls
-    --     client.server_capabilities.semanticTokensProvider = nil
-    -- end,
+    root_markers = {
+        ".project",
+        ".classpath",
+        "mvnw",
+        "gradlew",
+        "pom.xml",
+        "build.gradle",
+        ".git",
+    },
 }

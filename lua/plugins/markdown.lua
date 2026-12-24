@@ -1,13 +1,13 @@
 return {
-    {
-        "MeanderingProgrammer/render-markdown.nvim",
-        ft = "markdown",
-        ---@module 'render-markdown'
-        ---@type render.md.UserConfig
-        opts = {
-            -- completions = { lsp = { enabled = true }, blink = { enabled = true } },
-        },
-    },
+    -- {
+    --     "MeanderingProgrammer/render-markdown.nvim",
+    --     ft = "markdown",
+    --     ---@module 'render-markdown'
+    --     ---@type render.md.UserConfig
+    --     opts = {
+    --         -- completions = { lsp = { enabled = true }, blink = { enabled = true } },
+    --     },
+    -- },
     -- {
     --     "techwizrd/render-latex.nvim",
     --     ft = "markdown",

@@ -9,7 +9,7 @@ return {
     -- "nvim-telescope/telescope.nvim", -- Optional: If you want to use the `:Debugprint search` command with telescope.nvim
     -- "folke/snacks.nvim",             -- Optional: If you want to use the `:Debugprint search` command with snacks.nvim
     -- },
-
+    event = "BufAdd",
     opts = {
         keymaps = {
             normal = {

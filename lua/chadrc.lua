@@ -1,8 +1,8 @@
 local M = {}
 
 M.base46 = {
-    theme = "everforest",
-    theme_toggle = { "everforest", "gruvbox_light" },
+    theme = "everblush",
+    theme_toggle = { "everblush", "everblush" },
     -- transparency = true,
     hl_override = {
         Comment = { italic = true },

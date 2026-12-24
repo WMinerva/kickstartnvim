@@ -1,7 +1,6 @@
 return {
     "saghen/blink.cmp",
     event = { "InsertEnter", "CmdlineEnter" },
-    -- optional: provides snippets for the snippet source
     dependencies = {
         -- "giuxtaposition/blink-cmp-copilot",
         {
@@ -30,18 +29,11 @@ return {
                     "rafamadriz/friendly-snippets",
                 },
             },
-            -- config = function()
-            --     require("luasnip.loaders.from_vscode").lazy_load({ paths = { "~/.config/nvim/snippets" } })
-            -- end,
         },
     },
-
-    -- use a release tag to download pre-built binaries
     version = "1.*",
     -- AND/OR build from source, requires nightly: https://rust-lang.github.io/rustup/concepts/channels.html#working-with-nightly-rust
     -- build = 'cargo build --release',
-    -- If you use nix, you can build from source using latest nightly rust with:
-    -- build = 'nix run .#build-plugin',
 
     ---@module 'blink.cmp'
     ---@type blink.cmp.Config
@@ -81,7 +73,7 @@ return {
                 },
                 border = "none",
             },
-            ghost_text = { enabled = false },
+            ghost_text = { enabled = true },
         },
         cmdline = {
             enabled = true,
@@ -115,12 +107,12 @@ return {
                     -- make lazydev completions top priority (see `:h blink.cmp`)
                     score_offset = 100,
                 },
-                copilot = {
-                    name = "copilot",
-                    module = "blink-cmp-copilot",
-                    score_offset = 100,
-                    async = true,
-                },
+                -- copilot = {
+                --     name = "copilot",
+                --     module = "blink-cmp-copilot",
+                --     score_offset = 100,
+                --     async = true,
+                -- },
             },
         },
         signature = { enabled = true },

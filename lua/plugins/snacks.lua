@@ -194,7 +194,10 @@ return {
         notifier = { enabled = true, top_down = false, style = "compact" },
         quickfile = { enabled = true },
         statuscolumn = { enabled = true },
-        -- input = { enabled = true },
+        -- terminal = {
+        --     win = { style = "terminal" },
+        -- },
+        input = { enabled = true },
         words = { enabled = true },
         image = {
             enabled = true,
@@ -622,6 +625,13 @@ return {
                 Snacks.picker.lsp_workspace_symbols()
             end,
             desc = "LSP Workspace Symbols",
+        },
+        {
+            "<leader>cS",
+            function()
+                Snacks.toggle.inlay_hints(opts)
+            end,
+            desc = "inlay_hints",
         },
     },
 }

@@ -15,6 +15,7 @@ return {
                 "pyright",
                 "jdtls",
                 "clangd",
+                "rust_analyzer",
                 -- "shellcheck",
                 -- "shfmt",
                 -- "black",

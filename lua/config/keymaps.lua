@@ -1,5 +1,6 @@
 local map = vim.keymap.set
 local opts = { noremap = true, silent = true }
+map("n", "<leader>cs", "<cmd>AerialToggle!<CR>")
 
 map("n", "<S-l>", vim.cmd.bnext, opts)
 map("n", "<tab>", vim.cmd.bnext, opts)
@@ -22,7 +23,7 @@ map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 -- map("n", "K", vim.lsp.buf.hover({ border = "single", max_height = 25, max_width = 120 }), { desc = "Hover" })
 map("n", "K", function()
     vim.lsp.buf.hover({
-        border = "none",
+        -- border = "none",
         max_height = 40,
         max_width = 90,
         wrap = true,
@@ -48,7 +49,7 @@ map("n", "<leader>tc", "<cmd>NvCheatsheet<cr>", { desc = "Cheatsheet" })
 
 -- lazy
 map("n", "<leader>L", "<cmd>Lazy<cr>", { desc = "Lazy" })
-map("n", "<leader>l", "<cmd>LspInfo<cr>", { desc = "Lsp Info" })
+map("n", "<leader>l", "<cmd>:checkhealth vim.lsp<cr>", { desc = "Lsp Info" })
 map("n", "<leader>cm", "<cmd>Mason<cr>", { desc = "Mason" })
 map("n", "<leader>t-", function()
     require("nvchad.term").new({ pos = "sp" })
