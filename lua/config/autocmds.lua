@@ -1,3 +1,4 @@
+--deshabilita los colores de sintaxis de los lenguajes y usa treesitter por defecto
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(args)
         local client = vim.lsp.get_client_by_id(args.data.client_id)
@@ -5,6 +6,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
             client.server_capabilities.semanticTokensProvider = nil
         end
     end,
+})
+
+-- Mueve las ventanas de ayuda a un split vertical a la derecha
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "help",
+    command = "wincmd L",
 })
 
 -- local group = vim.api.nvim_create_augroup("CompetitestUI", { clear = true })

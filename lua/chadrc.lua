@@ -57,6 +57,19 @@ M.base46 = {
     },
     -- lsp_semantic_tokens = true,
 }
+M.term = {
+    base46_colors = true,
+    -- winopts = { number = false },
+    -- sizes = { sp = 0.3, vsp = 0.2, ["bo sp"] = 0.3, ["bo vsp"] = 0.2 },
+    -- float = {
+    --     row = 0.3,
+    --     col = 0.25,
+    --     width = 0.5,
+    --     height = 0.4,
+    --     border = "single",
+    -- },
+}
+
 M.lsp = {
     signature = true,
 }

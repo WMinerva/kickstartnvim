@@ -45,15 +45,23 @@ map("v", "K", ":m '<-2<CR>gv=gv", opts)
 map("n", "<leader>tt", function()
     require("nvchad.themes").open()
 end, { desc = "NvChad Themes" })
+
+map("n", "<leader>t-", function()
+    require("nvchad.term").new({
+        pos = "sp",
+        cmd = function()
+            local path = "cd " .. vim.fn.expand("%:p:h")
+            return path
+        end,
+    })
+end, { desc = "Terminal new horizontal" })
+
 map("n", "<leader>tc", "<cmd>NvCheatsheet<cr>", { desc = "Cheatsheet" })
 
 -- lazy
 map("n", "<leader>L", "<cmd>Lazy<cr>", { desc = "Lazy" })
 map("n", "<leader>l", "<cmd>:checkhealth vim.lsp<cr>", { desc = "Lsp Info" })
 map("n", "<leader>cm", "<cmd>Mason<cr>", { desc = "Mason" })
-map("n", "<leader>t-", function()
-    require("nvchad.term").new({ pos = "sp" })
-end, { desc = "Terminal new horizontal" })
 
 -- Keybinds to make split navigation easier.
 --  Use CTRL+<hjkl> to switch between windows

@@ -11,6 +11,7 @@ vim.o.smartindent = true
 vim.o.autoindent = true
 vim.opt.conceallevel = 1
 vim.opt.cmdheight = 0
+vim.opt.splitright = true
 
 -- [[ Setting options ]]
 -- See `:help vim.opt`

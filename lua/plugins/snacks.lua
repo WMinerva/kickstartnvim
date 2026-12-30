@@ -1,10 +1,11 @@
 local my_projects = {
+    "/mnt/c/Users/nicol/Documentos/Notes/universidad/SIS101/Java/",
     "/mnt/c/Users/nicol/Documentos/Notes/",
-    "~/Workspace",
-    "~/.local/share/com.nesbox.tic/TIC-80",
+    -- "~/Workspace",
+    -- "~/.local/share/com.nesbox.tic/TIC-80",
     "~/.config/nvim",
-    "~/Projects",
-    "~/Documentos/Apuntes_Bash",
+    -- "~/Projects",
+    -- "~/Documentos/Apuntes_Bash",
 }
 return {
     "folke/snacks.nvim",
