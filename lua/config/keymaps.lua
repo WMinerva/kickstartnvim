@@ -49,12 +49,54 @@ end, { desc = "NvChad Themes" })
 map("n", "<leader>t-", function()
     require("nvchad.term").new({
         pos = "sp",
+        id = "Term",
         cmd = function()
             local path = "cd " .. vim.fn.expand("%:p:h")
             return path
         end,
     })
 end, { desc = "Terminal new horizontal" })
+
+map("n", "<leader>cc", function()
+    require("nvchad.term").runner({
+        pos = "sp",
+        id = "Runner",
+        clear_cmd = false,
+        cmd = function()
+            local esc = vim.fn.shellescape
+            local file = vim.fn.expand("%:p") -- ruta completa del archivo
+            local dir = vim.fn.expand("%:p:h") -- su carpeta
+            local fileNoExt = vim.fn.expand("%:t:r") -- su nombre sin extensión
+
+            -- buscar la línea "package ...;"
+            local root, class = dir, fileNoExt
+            for _, line in ipairs(vim.api.nvim_buf_get_lines(0, 0, -1, false)) do
+                local pkg = line:match("^%s*package%s+([%w_%.]+)%s*;")
+                if pkg then
+                    -- subir una carpeta por cada parte del paquete
+                    for _ in pkg:gmatch("[^%.]+") do
+                        root = vim.fn.fnamemodify(root, ":h")
+                    end
+                    class = pkg .. "." .. fileNoExt
+                    break
+                end
+            end
+
+            local ft_cmds = {
+                python = "cd " .. esc(dir) .. " && python3 " .. esc(file),
+                cpp = "cd " .. esc(dir) .. " && g++ -o out " .. esc(file) .. " && ./out",
+                java = "cd " .. esc(root) .. " && javac -d out -sourcepath . " .. esc(file) .. " && java -cp out " .. class,
+                -- lua = "cd $dir && lua $fileName",
+                -- typescript = "deno run",
+                -- rust = "cd $dir && rustc $fileName && $dir/$fileNameWithoutExt",
+                -- javascript = "node $dir/$fileName",
+                -- scss = "sass &dir/$fileName $dir/$fileNameWithoutExt.css",
+            }
+
+            return ft_cmds[vim.bo.ft]
+        end,
+    })
+end, { desc = "CodeRunner Terminal" })
 
 map("n", "<leader>tc", "<cmd>NvCheatsheet<cr>", { desc = "Cheatsheet" })
 

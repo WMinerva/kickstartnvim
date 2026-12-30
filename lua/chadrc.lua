@@ -59,6 +59,7 @@ M.base46 = {
 }
 M.term = {
     base46_colors = true,
+    -- clear_cmd = false,
     -- winopts = { number = false },
     -- sizes = { sp = 0.3, vsp = 0.2, ["bo sp"] = 0.3, ["bo vsp"] = 0.2 },
     -- float = {
