@@ -1,3 +1,53 @@
+-- Code Runner
+local function run_cmd()
+    local esc = vim.fn.shellescape
+    local file = vim.fn.expand("%:p") -- ruta completa del archivo
+    local dir = vim.fn.expand("%:p:h") -- su carpeta
+    local fileNoExt = vim.fn.expand("%:t:r") -- su nombre sin extensión
+
+    -- buscar la línea "package ...;"
+    local root, class = dir, fileNoExt
+    for _, line in ipairs(vim.api.nvim_buf_get_lines(0, 0, -1, false)) do
+        local pkg = line:match("^%s*package%s+([%w_%.]+)%s*;")
+        if pkg then
+            -- subir una carpeta por cada parte del paquete
+            for _ in pkg:gmatch("[^%.]+") do
+                root = vim.fn.fnamemodify(root, ":h")
+            end
+            class = pkg .. "." .. fileNoExt
+            break
+        end
+    end
+
+    local ft_cmds = {
+        python = "cd " .. esc(dir) .. " && python3 " .. esc(file),
+        cpp = "cd " .. esc(dir) .. " && g++ -o out " .. esc(file) .. " && ./out",
+        java = "cd " .. esc(root) .. " && javac -d out -sourcepath . " .. esc(file) .. " && java -cp out " .. class,
+        -- lua = "cd " .. esc(dir) .. " && lua " .. esc(file),
+        -- typescript = "cd " .. esc(dir) .. " && deno run " .. esc(file),
+        -- rust = "cd " .. esc(dir) .. " && rustc " .. esc(file) .. " && " .. esc(dir .. "/" .. fileNoExt),
+        -- javascript = "cd " .. esc(dir) .. " && node " .. esc(file),
+        -- scss = "cd " .. esc(dir) .. " && sass " .. esc(file) .. " " .. esc(dir .. "/" .. fileNoExt .. ".css"),
+    }
+    return ft_cmds[vim.bo.ft]
+end
+
+local function runner(pos)
+    return function()
+        require("nvchad.term").runner({
+            pos = pos,
+            id = "Runner_" .. pos,
+            clear_cmd = false,
+            cmd = run_cmd,
+        })
+    end
+end
+
+local map = vim.keymap.set
+
+map("n", "<leader>cc", runner("sp"), { desc = "CodeRunner horizontal" })
+map("n", "<leader>cv", runner("vsp"), { desc = "CodeRunner vertical" })
+
 --deshabilita los colores de sintaxis de los lenguajes y usa treesitter por defecto
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(args)
